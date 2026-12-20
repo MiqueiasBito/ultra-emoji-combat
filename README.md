@@ -14,7 +14,6 @@ Modelar um campeonato de luta entre emojis aplicando:
 
 ```text
 ultra-emoji-combat/
-├── ROADMAP.md                      # Guia passo a passo das etapas
 ├── README.md                       # Documentação e comandos
 ├── .gitignore
 ├── out/                            # Arquivos .class compilados
@@ -67,5 +66,3 @@ cd /home/miqueias-bito/Documentos/02-Programacao/Projetos-Java/ultra-emoji-comba
 javac -d out $(find src -name '*.java')
 java -cp out uec.UltraEmojiCombat
 ```
-
-Acompanhe o passo a passo completo em [ROADMAP.md](ROADMAP.md).

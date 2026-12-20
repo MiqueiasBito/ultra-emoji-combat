@@ -3,3 +3,10 @@ out/
 .idea/
 *.iml
 .vscode/
+
+# Material de estudo local
+/ROADMAP.md
+*.excalidraw
+*.excalidraw.png
+*.excalidraw.svg
+/Categoria-e-referencias.png
