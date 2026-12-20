@@ -1,0 +1,71 @@
+# Ultra Emoji Combat (UEC)
+
+Projeto prático de **Programação Orientada a Objetos em Java** baseado nas aulas de **Relacionamento entre Classes (Objetos Compostos e Agregação)** do [Curso em Vídeo — Prof. Gustavo Guanabara](https://youtu.be/BfrbCQ3XcrA).
+
+## Objetivo
+
+Modelar um campeonato de luta entre emojis aplicando:
+
+- **Encapsulamento** (atributos privados, getters/setters e regras internas de validação)
+- **Objetos Compostos** (vetor de instâncias de `Lutador`)
+- **Agregação** (a classe `Luta` possui referências para objetos `Lutador`: `desafiado` e `desafiante`)
+
+## Estrutura do Projeto
+
+```text
+ultra-emoji-combat/
+├── ROADMAP.md                      # Guia passo a passo das etapas
+├── README.md                       # Documentação e comandos
+├── .gitignore
+├── out/                            # Arquivos .class compilados
+└── src/
+    └── uec/
+        ├── UltraEmojiCombat.java   # Ponto de entrada (main)
+        ├── Lutador.java            # Modelo do lutador e regras de categoria
+        └── Luta.java               # Agregação entre dois lutadores e simulação
+```
+
+## Diagrama de Classes (Resumo)
+
+```text
++-----------------------------------+        +-----------------------------------+
+|             Lutador               |        |               Luta                |
++-----------------------------------+        +-----------------------------------+
+| - nome: String                    |        | - desafiado: Lutador              |
+| - nacionalidade: String           | <----- | - desafiante: Lutador             |
+| - idade: int                      |  tem   | - rounds: int                     |
+| - altura: float                   |  (2)   | - aprovada: boolean               |
+| - peso: float                     |        +-----------------------------------+
+| - categoria: String               |        | + marcarLuta(l1, l2): void        |
+| - vitorias: int                   |        | + lutar(): void                   |
+| - derrotas: int                   |        +-----------------------------------+
+| - empates: int                    |
++-----------------------------------+
+| + apresentar(): void              |
+| + status(): void                  |
+| + ganharLuta(): void              |
+| + perderLuta(): void              |
+| + empatarLuta(): void             |
++-----------------------------------+
+```
+
+## Os 6 Lutadores Oficiais (Referência)
+
+| # | Nome | Nacionalidade | Idade | Altura | Peso | Vitórias | Derrotas | Empates | Categoria esperada |
+|---|------|---------------|-------|--------|------|----------|----------|---------|--------------------|
+| 0 | Pretty Boy | França | 31 | 1.75 | 68.9 | 11 | 2 | 1 | Leve |
+| 1 | Putscript | Brasil | 29 | 1.68 | 57.8 | 14 | 2 | 3 | Leve |
+| 2 | Snapshadow | EUA | 35 | 1.65 | 80.9 | 12 | 2 | 1 | Médio |
+| 3 | Dead Code | Austrália | 28 | 1.93 | 81.6 | 13 | 0 | 2 | Médio |
+| 4 | UFOCobol | Brasil | 37 | 1.70 | 119.3 | 5 | 4 | 3 | Pesado |
+| 5 | Nerdaart | EUA | 30 | 1.81 | 105.7 | 12 | 2 | 4 | Pesado |
+
+## Como compilar e executar
+
+```bash
+cd /home/miqueias-bito/Documentos/02-Programacao/Projetos-Java/ultra-emoji-combat
+javac -d out $(find src -name '*.java')
+java -cp out uec.UltraEmojiCombat
+```
+
+Acompanhe o passo a passo completo em [ROADMAP.md](ROADMAP.md).
