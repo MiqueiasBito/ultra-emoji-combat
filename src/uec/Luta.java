@@ -33,7 +33,6 @@ public class Luta {
 
             System.out.println("### DESAFIO ###");
             this.desafiado.apresentar();
-            // System.out.println("########################");
             System.out.println();
             this.desafiante.apresentar();
 
@@ -57,6 +56,7 @@ public class Luta {
                 break;
 
                 case 2:
+                System.out.println();
                 System.out.println(">>> RESULTADO: Venceu " + desafiante.getNome() + " <<<");
                 this.desafiado.perderLuta();
                 this.desafiante.ganharLuta();
@@ -83,7 +83,6 @@ public class Luta {
 
     public void setDesafiante(Lutador desafiante) {
         this.desafiante = desafiante;
-
     }
 
     public int getRounds() {

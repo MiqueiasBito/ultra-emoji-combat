@@ -29,18 +29,17 @@ public class Lutador {
 
     // Etapa 3: métodos públicos (apresentar, status, ganharLuta, perderLuta, empatarLuta)
     public void apresentar() {
-        // System.out.println("---------------------------------------------");
         System.out.println("CHEGOU A HORA! Apresentamos o lutador " + this.getNome());
         System.out.println("Diretamente de " + this.getNacionalidade());
         System.out.println("com " + this.getIdade() + " anos e " + this.getAltura() + " m");
         System.out.println("pesando " + this.getPeso() + " Kg");
         System.out.println(this.getVitorias() + " vitórias");
-        System.out.println(this.getDerrotas() + " derrotas");
-        System.out.println("e " + this.getEmpates() + " empates");
+        System.out.println(this.getDerrotas() + " derrotas e");
+        System.out.println(this.getEmpates() + " empates");
     }
 
     public void status() {
-        System.out.println(this.getNome() + " (" + this.getCategoria().getNome() + ") " + this.getVitorias() + "V / " + this.getDerrotas() + "D / " + this.getEmpates() + "E");
+        System.out.printf("%-14s %-10s %2dV / %2dD / %2dE%n",this.getNome(), "(" + this.getCategoria().getNome() + ")", this.getVitorias(), this.getDerrotas(), this.getEmpates());
     }
 
     public void ganharLuta() {
