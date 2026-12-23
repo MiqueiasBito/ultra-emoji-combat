@@ -21,7 +21,8 @@ ultra-emoji-combat/
     └── uec/
         ├── UltraEmojiCombat.java   # Ponto de entrada (main)
         ├── Lutador.java            # Modelo do lutador e regras de categoria
-        └── Luta.java               # Agregação entre dois lutadores e simulação
+        ├── Luta.java               # Agregação entre dois lutadores e simulação
+        └── Categoria.java          # enum das categorias de peso
 ```
 
 ## Diagrama de Classes (Resumo)
