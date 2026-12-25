@@ -61,6 +61,8 @@ ultra-emoji-combat/
 | 4 | UFOCobol | Brasil | 37 | 1.70 | 119.3 | 5 | 4 | 3 | Pesado |
 | 5 | Nerdaart | EUA | 30 | 1.81 | 105.7 | 12 | 2 | 4 | Pesado |
 
+No menu interativo, os lutadores aparecem numerados de **1 a 6** (o número do menu é o índice do vetor + 1).
+
 ## Funcionalidades extras (Etapa 7)
 
 - **Menu interativo no terminal** (`Scanner`): nova luta, mostrar lutadores ou sair; entradas inválidas (letras, números fora do intervalo) são recusadas sem derrubar o programa.
@@ -70,8 +72,9 @@ ultra-emoji-combat/
 
 ## Como compilar e executar
 
+Na pasta do projeto:
+
 ```bash
-cd /home/miqueias-bito/Documentos/02-Programacao/Projetos-Java/ultra-emoji-combat
 javac -d out $(find src -name '*.java')
 java -cp out uec.UltraEmojiCombat
 ```
