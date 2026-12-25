@@ -1,25 +1,62 @@
 package uec;
 
+import java.util.Scanner;
+import java.util.InputMismatchException;
+
 public class UltraEmojiCombat {
     public static void main(String[] args) {
+        Scanner leitor = new Scanner(System.in);
+
         System.out.println("=== ULTRA EMOJI COMBAT ===");
         System.out.println();
 
         Lutador[] l  = criarLutadores();
         mostrarStatus(l);
 
-        // a luta
-        System.out.println();
-        System.out.println("=== LUTA: " + l[0].getNome() + " x " + l[1].getNome() + " ===");
-        Luta uec01 = new Luta();
-        uec01.marcarLuta(l[0],l[1]);
-        uec01.lutar();
+        int opcao;
 
-        // cartel depois
-        System.out.println();
-        System.out.println("=== CARTEL DEPOIS DA LUTA ===");
-        l[0].status();
-        l[1].status();
+        do {
+            System.out.println();
+            System.out.println("=== Menu ===");
+            System.out.println("1 - Nova luta");
+            System.out.println("2 - Mostrar lutadores");
+            System.out.println("0 - Sair");
+            opcao = lerInteiro(leitor, "Opção: ");
+
+            switch (opcao) {
+                case 0:
+                System.out.println("Até a próxima luta!");
+                break;
+
+                case 1:
+                int a = lerInteiro(leitor, "Número do desafiado: ");
+                int b = lerInteiro(leitor, "Número do desafiante: ");
+                if (a < 1 || a > l.length || b < 1 || b > l.length) {
+                    System.out.println("Lutador inválido!");
+                    break;
+                }
+                Luta luta = new Luta();
+                int rounds = lerInteiro(leitor, "Quantos rounds? ");
+                if (rounds < 1 || rounds > 12) {
+                    System.out.println("Número de rounds inválido!");
+                    break;
+                }
+                luta.setRounds(rounds);
+                luta.marcarLuta(l[a-1], l[b-1]);
+                luta.lutar();
+                l[a-1].status();
+                l[b-1].status();
+                break;
+
+                case 2:
+                mostrarStatus(l);
+                break;
+
+                default:
+                System.out.println("Opção inválida.");
+            }
+        } while (opcao != 0);
+        leitor.close();
     }
 
     public static Lutador[] criarLutadores() {
@@ -38,6 +75,22 @@ public class UltraEmojiCombat {
         for (int i = 0; i < l.length; i++) {
             System.out.print("[" + (i + 1) + "] ");
             l[i].status();
+        }
+    }
+
+    // Por que o leitor.next() é obrigatório: quando o nextInt() falha, ele não 
+    // consome o texto errado — o x continua parado lá. Sem tirá-lo, o laço tenta 
+    // ler o mesmo x de novo, falha de novo, e você vê a mensagem repetida infinitas vezes (loop infinito). 
+    // O next() lê e descarta esse texto como String.
+    public static int lerInteiro(Scanner leitor, String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            try {
+                return leitor.nextInt();
+            } catch (InputMismatchException erro) {
+                System.out.println("Digite apenas números!");
+                leitor.next();
+            }
         }
     }
 }

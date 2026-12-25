@@ -36,31 +36,49 @@ public class Luta {
             System.out.println();
             this.desafiante.apresentar();
 
+            System.out.println("### LUTA: " + this.rounds + " ROUNDS ###");
+
 
             Random sorteio = new Random();
-            int vencedor = sorteio.nextInt(3);
 
-            switch (vencedor) {
-                case 0:
-                System.out.println();
-                System.out.println(">>> RESULTADO: Empate <<<");
-                this.desafiado.empatarLuta();
-                this.desafiante.empatarLuta();
-                break;
+            int pontosDesafiado = 0;
+            int pontosDesafiante = 0;
 
-                case 1:
-                System.out.println();
-                System.out.println(">>> RESULTADO: Venceu " + desafiado.getNome() + " <<<");
-                this.desafiado.ganharLuta();
-                this.desafiante.perderLuta();
-                break;
+            double chanceDesafiado = (50 + ((desafiado.getPeso() - desafiante.getPeso()) * 0.50) + ((desafiado.taxaVitorias() - desafiante.taxaVitorias()) * 20));
 
-                case 2:
-                System.out.println();
-                System.out.println(">>> RESULTADO: Venceu " + desafiante.getNome() + " <<<");
-                this.desafiado.perderLuta();
-                this.desafiante.ganharLuta();
-                break;
+            if (chanceDesafiado < 10) {
+                chanceDesafiado = 10;
+            } else if (chanceDesafiado > 90) {
+                chanceDesafiado = 90;
+            }
+
+            double chanceDesafiante = 100 - chanceDesafiado;
+
+            System.out.printf("Chance de vitória de %s: %.0f%%%n", desafiado.getNome(), chanceDesafiado);
+            System.out.printf("Chance de vitória de %s: %.0f%%%n", desafiante.getNome(), chanceDesafiante);
+            for (int i = 1; i <= this.rounds; i++) {
+                int r = sorteio.nextInt(100);
+                if (r < chanceDesafiado) {
+                    pontosDesafiado++;
+                    System.out.println("Round " + i + ": venceu " + desafiado.getNome());
+                } else {
+                    pontosDesafiante++;
+                    System.out.println("Round " + i + ": venceu " + desafiante.getNome());
+                }
+
+            }
+            if (pontosDesafiado > pontosDesafiante) {
+                System.out.println(">>> RESULTADO: Venceu " + desafiado.getNome() + " (" + pontosDesafiado + " x " + pontosDesafiante + ") <<<");
+                desafiado.ganharLuta();
+                desafiante.perderLuta();
+            } else if (pontosDesafiante > pontosDesafiado) {
+                System.out.println(">>> RESULTADO: Venceu " + desafiante.getNome() + " (" + pontosDesafiado + " x " + pontosDesafiante + ") <<<");
+                desafiante.ganharLuta();
+                desafiado.perderLuta();
+            } else {
+                desafiado.empatarLuta();
+                desafiante.empatarLuta();
+                System.out.println(">>> RESULTADO: Empate " + "(" + pontosDesafiado + " x " + pontosDesafiante + ") <<<");
             }
         } else {
             System.out.println("A luta não pode acontecer");

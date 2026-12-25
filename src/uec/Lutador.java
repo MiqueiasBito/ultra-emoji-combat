@@ -54,6 +54,16 @@ public class Lutador {
         this.setEmpates(this.getEmpates() + 1);
     }
 
+    public double taxaVitorias() {
+        int total = this.vitorias + this.derrotas + this.empates;
+        if (total == 0) {
+            return 0;
+        } else {
+        double taxaVitorias = (double) this.vitorias / total;
+        return taxaVitorias;
+        }
+    }
+
     // Etapa 2: getters e setters (lembre de tornar setCategoria privado)
     public String getNome() {
         return nome;
