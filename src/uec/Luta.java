@@ -28,6 +28,7 @@ public class Luta {
     }
 
     public void lutar() {
+        System.out.println();
         if (this.aprovada) {
             // se a luta está aprovada.
 
@@ -35,6 +36,7 @@ public class Luta {
             this.desafiado.apresentar();
             System.out.println();
             this.desafiante.apresentar();
+            System.out.println();
 
             System.out.println("### LUTA: " + this.rounds + " ROUNDS ###");
 
@@ -56,6 +58,7 @@ public class Luta {
 
             System.out.printf("Chance de vitória de %s: %.0f%%%n", desafiado.getNome(), chanceDesafiado);
             System.out.printf("Chance de vitória de %s: %.0f%%%n", desafiante.getNome(), chanceDesafiante);
+            System.out.println();
             for (int i = 1; i <= this.rounds; i++) {
                 int r = sorteio.nextInt(100);
                 if (r < chanceDesafiado) {
@@ -65,8 +68,10 @@ public class Luta {
                     pontosDesafiante++;
                     System.out.println("Round " + i + ": venceu " + desafiante.getNome());
                 }
-
             }
+
+            System.out.println();
+
             if (pontosDesafiado > pontosDesafiante) {
                 System.out.println(">>> RESULTADO: Venceu " + desafiado.getNome() + " (" + pontosDesafiado + " x " + pontosDesafiante + ") <<<");
                 desafiado.ganharLuta();

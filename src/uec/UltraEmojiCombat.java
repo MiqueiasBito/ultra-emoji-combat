@@ -44,6 +44,7 @@ public class UltraEmojiCombat {
                 luta.setRounds(rounds);
                 luta.marcarLuta(l[a-1], l[b-1]);
                 luta.lutar();
+                System.out.println();
                 l[a-1].status();
                 l[b-1].status();
                 break;

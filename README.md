@@ -36,7 +36,7 @@ ultra-emoji-combat/
 | - idade: int                      |  tem   | - rounds: int                     |
 | - altura: float                   |  (2)   | - aprovada: boolean               |
 | - peso: float                     |        +-----------------------------------+
-| - categoria: String               |        | + marcarLuta(l1, l2): void        |
+| - categoria: Categoria            |        | + marcarLuta(l1, l2): void        |
 | - vitorias: int                   |        | + lutar(): void                   |
 | - derrotas: int                   |        +-----------------------------------+
 | - empates: int                    |
@@ -46,6 +46,7 @@ ultra-emoji-combat/
 | + ganharLuta(): void              |
 | + perderLuta(): void              |
 | + empatarLuta(): void             |
+| + taxaVitorias(): double          |
 +-----------------------------------+
 ```
 
@@ -59,6 +60,13 @@ ultra-emoji-combat/
 | 3 | Dead Code | Austrália | 28 | 1.93 | 81.6 | 13 | 0 | 2 | Médio |
 | 4 | UFOCobol | Brasil | 37 | 1.70 | 119.3 | 5 | 4 | 3 | Pesado |
 | 5 | Nerdaart | EUA | 30 | 1.81 | 105.7 | 12 | 2 | 4 | Pesado |
+
+## Funcionalidades extras (Etapa 7)
+
+- **Menu interativo no terminal** (`Scanner`): nova luta, mostrar lutadores ou sair; entradas inválidas (letras, números fora do intervalo) são recusadas sem derrubar o programa.
+- **Categoria como `enum`** (`Categoria.java`): `INVALIDO`, `LEVE`, `MEDIO`, `PESADO`, com nome de exibição.
+- **Combate com rounds**: cada round vale um ponto; a chance de vencer cada round considera o peso (0,5 ponto por kg de diferença) e a taxa de vitórias (±20 pontos), limitada entre 10% e 90%.
+- **Validação extra**: lutas com lutador `INVALIDO` são recusadas em `marcarLuta`.
 
 ## Como compilar e executar
 
